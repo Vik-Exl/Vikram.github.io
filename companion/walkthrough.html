@@ -1,0 +1,731 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Companion Agent Walkthrough</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap">
+
+<style>
+  /* Deliberately single-theme. The product itself is a dark-ground dashboard
+     with one periwinkle accent and semantic colours kept off that hue; this
+     page reproduces that world rather than theming around it. Every colour is
+     painted explicitly so the page holds on any host ground. */
+  :root {
+    --ground: #131319;
+    --surface: #1b1b23;
+    --raised: #23232e;
+    --border: #31313f;
+    --border-soft: #26262f;
+    --ink: #eceaf2;
+    --ink-2: #b6b4c6;
+    --muted: #8d8ba0;
+    --accent: #9d9bf5;
+    --accent-dim: #6361b8;
+    --good: #6fcf97;
+    --warn: #e0a458;
+    --bad: #e8776b;
+    --sans: 'Archivo', system-ui, -apple-system, sans-serif;
+    --serif: 'Instrument Serif', Georgia, serif;
+    --mono: 'IBM Plex Mono', ui-monospace, Menlo, monospace;
+  }
+
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+
+  body {
+    background: var(--ground);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 15px;
+    line-height: 1.6;
+    margin: 0;
+  }
+
+  .wrap {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding-inline: 20px;
+    padding-block: 0;
+  }
+
+  .num { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+
+  /* ---------- masthead ---------- */
+  .masthead { padding-block: 56px 36px; border-bottom: 1px solid var(--border-soft); }
+  .eyebrow {
+    font-size: 11px; letter-spacing: .14em; text-transform: uppercase;
+    color: var(--muted); font-weight: 500; margin: 0 0 18px;
+  }
+  h1 {
+    font-family: var(--serif); font-weight: 400;
+    font-size: clamp(38px, 6vw, 62px); line-height: 1.02;
+    margin: 0 0 18px; letter-spacing: -.015em; text-wrap: balance;
+  }
+  h1 em { font-style: italic; color: var(--accent); }
+  .standfirst {
+    font-size: clamp(16px, 2.2vw, 19px); color: var(--ink-2);
+    max-width: 60ch; margin: 0 0 26px; text-wrap: pretty;
+  }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip {
+    font-size: 12px; padding: 5px 11px; border-radius: 999px;
+    border: 1px solid var(--border); color: var(--ink-2); background: var(--surface);
+    display: inline-flex; align-items: center; gap: 7px;
+  }
+  .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--good); flex: none; }
+
+  /* ---------- sections ---------- */
+  section { padding-block: 48px; border-bottom: 1px solid var(--border-soft); }
+  h2 {
+    font-family: var(--serif); font-weight: 400; font-size: clamp(26px, 3.6vw, 34px);
+    margin: 0 0 10px; letter-spacing: -.01em; text-wrap: balance;
+  }
+  .lede { color: var(--ink-2); max-width: 62ch; margin: 0 0 26px; }
+  p { margin: 0 0 14px; }
+
+  /* ---------- the app frame ---------- */
+  .app {
+    border: 1px solid var(--border); border-radius: 12px;
+    background: var(--surface); overflow: hidden;
+  }
+  .app-bar {
+    display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+    padding: 12px 16px; border-bottom: 1px solid var(--border-soft);
+    background: var(--raised);
+  }
+  .app-name { font-weight: 600; font-size: 13px; letter-spacing: .01em; }
+  .sample-flag {
+    margin-left: auto; font-size: 11px; color: var(--warn);
+    border: 1px solid rgba(224,164,88,.35); border-radius: 999px; padding: 3px 9px;
+  }
+  .tabs { display: flex; gap: 2px; padding: 10px 10px 0; border-bottom: 1px solid var(--border-soft); overflow-x: auto; }
+  .tab {
+    appearance: none; background: none; border: 0; cursor: pointer;
+    font-family: var(--sans); font-size: 13px; font-weight: 500; color: var(--muted);
+    padding: 9px 14px; border-radius: 7px 7px 0 0; white-space: nowrap;
+    border-bottom: 2px solid transparent; margin-bottom: -1px;
+  }
+  .tab:hover { color: var(--ink-2); }
+  .tab[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--accent); background: var(--surface); }
+  .tab:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .panel { padding: 18px 16px 22px; }
+
+  /* ---------- jobs ---------- */
+  .split { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 16px; }
+  @media (max-width: 820px) { .split { grid-template-columns: 1fr; } }
+
+  .rows { display: flex; flex-direction: column; gap: 6px; }
+  .row {
+    appearance: none; text-align: left; width: 100%; cursor: pointer;
+    background: var(--raised); border: 1px solid var(--border-soft); border-radius: 9px;
+    padding: 11px 13px; color: inherit; font-family: var(--sans);
+    display: grid; gap: 9px;
+  }
+  .row:hover { border-color: var(--accent-dim); }
+  .row[aria-pressed="true"] { border-color: var(--accent); background: #262633; }
+  .row:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .row-head { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; }
+  .role { font-size: 14px; font-weight: 600; line-height: 1.3; }
+  .org { font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .rank { font-family: var(--mono); font-size: 17px; font-variant-numeric: tabular-nums; flex: none; }
+  .rank small { font-size: 10px; color: var(--muted); display: block; text-align: right; letter-spacing: .06em; }
+
+  .axes { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .axis-label { font-size: 10px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); display: flex; justify-content: space-between; }
+  .axis-label b { font-family: var(--mono); font-weight: 500; color: var(--ink-2); letter-spacing: 0; }
+  .bar { height: 4px; border-radius: 2px; background: #32323f; margin-top: 4px; overflow: hidden; }
+  .bar i { display: block; height: 100%; border-radius: 2px; }
+  .bar .fit { background: var(--accent); }
+  .bar .feas { background: #58b6c9; }
+
+  .flag {
+    font-size: 11px; color: var(--bad); display: inline-flex; align-items: center; gap: 6px;
+  }
+  .flag::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--bad); }
+
+  .detail {
+    background: var(--raised); border: 1px solid var(--border-soft);
+    border-radius: 9px; padding: 15px; align-self: start; position: sticky; top: 12px;
+  }
+  .detail h3 { font-size: 15px; margin: 0 0 3px; font-weight: 600; }
+  .detail .org { margin-bottom: 14px; }
+  .kv { display: grid; gap: 12px; }
+  .k { font-size: 10px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: 3px; }
+  .v { font-size: 13px; color: var(--ink-2); }
+  .pills { display: flex; flex-wrap: wrap; gap: 5px; }
+  .pill { font-size: 11px; padding: 3px 8px; border-radius: 5px; background: #2d2d3a; color: var(--ink-2); }
+  .pill.gap { background: transparent; border: 1px dashed var(--border); color: var(--muted); }
+  .track { font-family: var(--mono); font-size: 11px; color: var(--accent); }
+
+  /* ---------- decision note ---------- */
+  .note {
+    margin-top: 14px; border-left: 2px solid var(--accent-dim);
+    padding: 2px 0 2px 14px; font-size: 13px; color: var(--ink-2); max-width: 66ch;
+  }
+  .note b { color: var(--ink); font-weight: 600; }
+
+  /* ---------- shopping ---------- */
+  .verdict-head { display: flex; align-items: flex-start; gap: 14px; flex-wrap: wrap; margin-bottom: 14px; }
+  .verdict-head .who { flex: 1 1 220px; }
+  .verdict-head .price { font-family: var(--mono); font-size: 26px; font-variant-numeric: tabular-nums; }
+  .badge {
+    font-size: 12px; font-weight: 600; padding: 5px 12px; border-radius: 6px;
+    display: inline-flex; align-items: center; gap: 7px; color: #14141a;
+  }
+  .badge.hold { background: var(--warn); }
+  .badge.buy { background: var(--good); }
+  .badge.wait { background: var(--bad); }
+
+  .chartbox { position: relative; background: var(--raised); border: 1px solid var(--border-soft); border-radius: 9px; padding: 14px 12px 8px; }
+  svg { display: block; width: 100%; height: auto; }
+  .tip {
+    position: absolute; pointer-events: none; background: #2f2f3d; border: 1px solid var(--border);
+    border-radius: 6px; padding: 6px 9px; font-size: 12px; white-space: nowrap;
+    transform: translate(-50%, -130%); opacity: 0; transition: opacity .12s;
+  }
+  .tip b { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(128px, 1fr)); gap: 1px; background: var(--border-soft); border: 1px solid var(--border-soft); border-radius: 9px; overflow: hidden; margin-top: 14px; }
+  .stat { background: var(--raised); padding: 11px 13px; }
+  .stat .k { margin-bottom: 4px; }
+  .stat .n { font-family: var(--mono); font-size: 18px; font-variant-numeric: tabular-nums; }
+  .stat .sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+  .conf { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; color: var(--warn); }
+  .conf::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--warn); }
+
+  /* ---------- approvals ---------- */
+  .tiers { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-bottom: 18px; }
+  .tier { background: var(--raised); border: 1px solid var(--border-soft); border-radius: 9px; padding: 12px; }
+  .tier h4 { margin: 0 0 4px; font-size: 13px; font-family: var(--mono); font-weight: 500; }
+  .tier p { font-size: 12px; color: var(--muted); margin: 0; line-height: 1.5; }
+  .tier.t-auto h4 { color: var(--muted); }
+  .tier.t-notify h4 { color: #58b6c9; }
+  .tier.t-approve h4 { color: var(--warn); }
+  .tier.t-confirm h4 { color: var(--bad); }
+
+  .card {
+    background: var(--raised); border: 1px solid var(--border); border-radius: 9px;
+    padding: 14px; max-width: 460px;
+  }
+  .card .k { margin-bottom: 8px; }
+  .card h4 { margin: 0 0 3px; font-size: 14px; font-weight: 600; }
+  .card ul { margin: 10px 0 0; padding-left: 16px; font-size: 13px; color: var(--ink-2); }
+  .card li { margin-bottom: 3px; }
+  .actions { display: flex; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
+  button.act {
+    appearance: none; cursor: pointer; font-family: var(--sans); font-size: 13px; font-weight: 500;
+    padding: 8px 16px; border-radius: 7px; border: 1px solid var(--border);
+    background: var(--surface); color: var(--ink);
+  }
+  button.act.primary { background: var(--accent); color: #14141a; border-color: var(--accent); font-weight: 600; }
+  button.act:hover { border-color: var(--accent-dim); }
+  button.act:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .outcome { margin-top: 12px; font-size: 13px; color: var(--good); }
+  .outcome.rejected { color: var(--bad); }
+
+  /* ---------- decision log ---------- */
+  .decisions { display: grid; gap: 1px; background: var(--border-soft); border: 1px solid var(--border-soft); border-radius: 11px; overflow: hidden; }
+  .dec { background: var(--surface); padding: 20px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 20px; }
+  @media (max-width: 760px) { .dec { grid-template-columns: 1fr; gap: 10px; } }
+  .dec h3 { margin: 0; font-size: 16px; font-weight: 600; line-height: 1.35; text-wrap: balance; }
+  .dec .why { font-size: 13px; color: var(--ink-2); margin: 0; }
+  .dec .why + .why { margin-top: 10px; }
+  .cost { font-size: 12px; color: var(--muted); margin-top: 10px; display: block; }
+  .cost b { color: var(--ink-2); font-weight: 500; }
+
+  /* ---------- limits ---------- */
+  .limits { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; }
+  .limit { border: 1px dashed var(--border); border-radius: 9px; padding: 14px; }
+  .limit h4 { margin: 0 0 5px; font-size: 13px; font-weight: 600; }
+  .limit p { margin: 0; font-size: 13px; color: var(--muted); }
+
+  /* ---------- build stats ---------- */
+  .build { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 1px; background: var(--border-soft); border: 1px solid var(--border-soft); border-radius: 11px; overflow: hidden; }
+  .build div { background: var(--surface); padding: 15px 14px; }
+  .build .n { font-family: var(--mono); font-size: 21px; font-variant-numeric: tabular-nums; }
+  .build .k { margin: 4px 0 0; }
+
+  footer { padding-block: 40px 60px; color: var(--muted); font-size: 13px; }
+  footer a { color: var(--accent); text-decoration: none; }
+  footer a:hover { text-decoration: underline; }
+  .foot-links { display: flex; flex-wrap: wrap; gap: 18px; margin-bottom: 18px; }
+
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+</style>
+
+<div class="wrap">
+
+  <header class="masthead">
+    <p class="eyebrow">Product case study · shipped &amp; running</p>
+    <h1>Two decisions that <em>eat an evening</em>, handled by one agent.</h1>
+    <p class="standfirst">
+      Companion scores job postings on two axes that must never be merged, and tells you whether
+      today's price is actually a good price. It runs unattended, and it asks before it does
+      anything it cannot undo.
+    </p>
+    <div class="chips">
+      <span class="chip"><span class="dot"></span>Live on Railway</span>
+      <span class="chip">238 tests, CI on every push</span>
+      <span class="chip">TypeScript · SQLite · Telegram</span>
+      <span class="chip">Claude, Gemini &amp; GPT with failover</span>
+    </div>
+  </header>
+
+  <section>
+    <h2>The problem</h2>
+    <p class="lede">
+      Job boards rank by relevance to the posting, not by whether you could realistically be hired.
+      For someone applying abroad on an Indian passport, that second question decides the evening:
+      a perfect role that will not sponsor is worth less than a good role that will. No board answers it.
+    </p>
+    <p class="lede" style="margin-bottom:0">
+      The same shape shows up in buying. Every retail page is a marketing surface with a crossed-out
+      number on it. None of them tell you where today sits in the product's own price history, and in
+      India none of them mention that the festival sale is three weeks away.
+    </p>
+  </section>
+
+  <section>
+    <h2>The product</h2>
+    <p class="lede">
+      Sample data below, and the scoring is computed live in this page from the same rules the real
+      system uses. Click a posting, scrub the price chart, answer an approval.
+    </p>
+
+    <div class="app">
+      <div class="app-bar">
+        <span class="app-name">Companion</span>
+        <span class="chip" style="font-size:11px;padding:3px 9px"><span class="dot"></span>4 bots online</span>
+        <span class="sample-flag">Sample data, not a real job search</span>
+      </div>
+
+      <div class="tabs" role="tablist" aria-label="Product areas">
+        <button class="tab" role="tab" id="tab-jobs" aria-controls="p-jobs" aria-selected="true">Jobs</button>
+        <button class="tab" role="tab" id="tab-shop" aria-controls="p-shop" aria-selected="false">Buy or wait</button>
+        <button class="tab" role="tab" id="tab-appr" aria-controls="p-appr" aria-selected="false">Approvals</button>
+      </div>
+
+      <!-- JOBS -->
+      <div class="panel" id="p-jobs" role="tabpanel" aria-labelledby="tab-jobs">
+        <div class="split">
+          <div class="rows" id="joblist"></div>
+          <div class="detail" id="jobdetail"></div>
+        </div>
+        <p class="note">
+          <b>Look at Stripe.</b> Highest role fit on the list, and it ranks fourth. Feasibility is 25
+          because the H-1B lottery is a lottery and most US postings will not sponsor. A single blended
+          score would have hidden that and sent the evening to the wrong application.
+        </p>
+      </div>
+
+      <!-- SHOPPING -->
+      <div class="panel" id="p-shop" role="tabpanel" aria-labelledby="tab-shop" hidden>
+        <div class="verdict-head">
+          <div class="who">
+            <h3 style="margin:0 0 2px;font-size:15px">Sony WH-1000XM5</h3>
+            <div class="org">Amazon.in · tracked 62 days · one observation per day</div>
+          </div>
+          <div style="text-align:right">
+            <div class="price" id="curprice">₹26,990</div>
+            <div class="org">today</div>
+          </div>
+          <div><span class="badge hold" id="verdictbadge">Hold</span></div>
+        </div>
+
+        <div class="chartbox">
+          <svg id="chart" viewBox="0 0 720 240" role="img" aria-label="Daily lowest price across merchants over 62 days, from ₹24,990 to ₹31,990."></svg>
+          <div class="tip" id="tip"></div>
+        </div>
+
+        <div class="stats">
+          <div class="stat"><div class="k">Percentile</div><div class="n" id="s-pct">-</div><div class="sub">of its own history</div></div>
+          <div class="stat"><div class="k">Lowest seen</div><div class="n" id="s-low">-</div><div class="sub" id="s-lowat"></div></div>
+          <div class="stat"><div class="k">Trend</div><div class="n" id="s-trend">-</div><div class="sub">per month, Theil-Sen</div></div>
+          <div class="stat"><div class="k">Next sale</div><div class="n" id="s-sale">-</div><div class="sub" id="s-salename"></div></div>
+          <div class="stat"><div class="k">Confidence</div><div class="n" id="s-conf">-</div><div class="sub"><span class="conf" id="s-confwhy"></span></div></div>
+        </div>
+
+        <p class="note">
+          <b>The number is computed in code, never asked of a model.</b> A language model handed a price
+          series will produce a confident figure with nothing behind it. The model may write the
+          sentence; it may not compute the number. The trend is a median of pairwise slopes rather than
+          a least-squares line, because one flash-sale day drags a regression badly. The series is
+          drawn as a step, because a price holds until it changes and a smooth curve would draw a gentle
+          slope where the truth is a cliff.
+        </p>
+      </div>
+
+      <!-- APPROVALS -->
+      <div class="panel" id="p-appr" role="tabpanel" aria-labelledby="tab-appr" hidden>
+        <div class="tiers">
+          <div class="tier t-auto"><h4>auto</h4><p>Read-only or trivially undoable. Runs immediately.</p></div>
+          <div class="tier t-notify"><h4>notify</h4><p>Acts, then tells you. Reversible without cost.</p></div>
+          <div class="tier t-approve"><h4>approve</h4><p>Blocks on a tap. Spends money or leaves the house.</p></div>
+          <div class="tier t-confirm"><h4>confirm</h4><p>Blocks on a typed amount. High-value spend.</p></div>
+        </div>
+
+        <div class="card">
+          <div class="k">Waiting on you · approve</div>
+          <h4>Table for 2, Toit Bengaluru, Friday 8:00pm</h4>
+          <div class="org">bookings · ₹0 held now, pay at venue</div>
+          <ul>
+            <li>Rated 4.4 from 21,400 reviews</li>
+            <li>Open at the requested time</li>
+            <li>Compared against 7 other candidates</li>
+            <li>Ranked 1st on shrunk rating and distance</li>
+          </ul>
+          <div class="actions">
+            <button class="act primary" id="btn-approve">Approve</button>
+            <button class="act" id="btn-reject">Reject</button>
+          </div>
+          <div class="outcome" id="outcome" hidden></div>
+        </div>
+
+        <p class="note">
+          <b>Tiers are keyed to reversibility, not to which feature raised them.</b> Every action, including
+          the automatic ones, writes a row recording what happened and who approved it. And anything
+          irreversible has to pass a verifier before it counts as done. A browser agent reporting
+          "success" is not evidence. Silent false success is the worst failure this kind of system has.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Decisions I had to defend</h2>
+    <p class="lede">
+      The build is the easy half. These are the calls that shaped what it does, and what each one cost.
+    </p>
+
+    <div class="decisions">
+      <article class="dec">
+        <h3>Two scores, never one</h3>
+        <div>
+          <p class="why">Fit measures the role. Feasibility measures whether an Indian passport holder can realistically be hired there. Ranking is fit × (0.4 + 0.6 × feasibility), so role quality leads and geography breaks ties.</p>
+          <p class="why">Merging them produces one tidy number that hides which axis is the blocker, and the blocker is the only thing you need to know before spending an evening.</p>
+          <span class="cost"><b>Cost:</b> two numbers to explain instead of one, on every card and every screen.</span>
+        </div>
+      </article>
+
+      <article class="dec">
+        <h3>The scorer is never shown the country</h3>
+        <div>
+          <p class="why">Location is stripped from the prompt entirely. A separate module owns geography, starting from a structural score per country and adjusting for what the posting actually says about sponsorship.</p>
+          <p class="why">Left in, the model quietly prices geography into the fit score too, and the same fact gets counted twice.</p>
+          <span class="cost"><b>Cost:</b> the scorer cannot use genuinely local signals. Accepted, because double-counting was the worse failure.</span>
+        </div>
+      </article>
+
+      <article class="dec">
+        <h3>Statistics stay in code; the model only writes the sentence</h3>
+        <div>
+          <p class="why">Percentile, trend and seasonality are computed in TypeScript. The model is allowed to phrase the recommendation, never to produce the number behind it.</p>
+          <p class="why">A model shown a price series will return a plausible figure with no arithmetic behind it, and it is indistinguishable from a real one.</p>
+          <span class="cost"><b>Cost:</b> more code, and a sale calendar to maintain by hand.</span>
+        </div>
+      </article>
+
+      <article class="dec">
+        <h3>Confidence is capped by how long it has been watching</h3>
+        <div>
+          <p class="why">No retailer here publishes price history, so the series is built one observation per day. Under six months the verdict cannot claim high confidence, and thin scores are pulled back toward neutral.</p>
+          <p class="why">A verdict on day three is not evidence. Understating certainty is the safe error.</p>
+          <span class="cost"><b>Cost:</b> every tracked product is openly low-confidence for its first six months. Saying so beats being confidently wrong.</span>
+        </div>
+      </article>
+
+      <article class="dec">
+        <h3>It will not apply to jobs for you</h3>
+        <div>
+          <p class="why">Discovery is automated. Tailoring is automated. Applying is a human clicking submit, and profile auditing is paste-in rather than scraped.</p>
+          <p class="why">Automated Easy Apply against a logged-in session is the exact pattern platforms ban for, and the account is worth more than the clicks. The leverage was never in the clicking.</p>
+          <span class="cost"><b>Cost:</b> the most-requested feature is the one it refuses to build. Documented as a decision, not a gap.</span>
+        </div>
+      </article>
+
+      <article class="dec">
+        <h3>It may not invent a line of your CV</h3>
+        <div>
+          <p class="why">Tailoring may reorder, reword and cut. It may not add an employer, a tool, a date or a metric that is not in the source profile. A second pass re-reads the output for years and figures with no source and flags them.</p>
+          <p class="why">One invented metric in a CV is a fireable problem for the candidate, discovered by someone else, months later.</p>
+          <span class="cost"><b>Cost:</b> weaker-sounding CVs than the model would happily write. Correct trade.</span>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section>
+    <h2>What it does not do</h2>
+    <p class="lede">Stated plainly, because a portfolio that only lists wins is not worth reading.</p>
+    <div class="limits">
+      <div class="limit">
+        <h4>Single tenant, by design</h4>
+        <p>One user, one Telegram owner, one password. Multi-user would need real auth, per-user isolation and a queue. It was never the point.</p>
+      </div>
+      <div class="limit">
+        <h4>Price history starts empty</h4>
+        <p>No Indian retailer publishes one. Every product needs weeks of daily polling before its verdict means anything, and the product says so on the card.</p>
+      </div>
+      <div class="limit">
+        <h4>Bookings stop at a shortlist</h4>
+        <p>It ranks restaurants and hands over a booking link. Executing the reservation needs browser automation, and that needs a verifier written before the action.</p>
+      </div>
+      <div class="limit">
+        <h4>Parts remain untested</h4>
+        <p>The provider adapters and the search fallback chain need a live key or an HTTP-level fake. They are listed as untested rather than faked badly.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>What shipping it actually took</h2>
+    <div class="build">
+      <div><div class="n">11,614</div><p class="k">lines backend</p></div>
+      <div><div class="n">4,084</div><p class="k">lines frontend</p></div>
+      <div><div class="n">238</div><p class="k">tests passing</p></div>
+      <div><div class="n">15</div><p class="k">database tables</p></div>
+      <div><div class="n">33</div><p class="k">API routes</p></div>
+      <div><div class="n">13</div><p class="k">countries scored</p></div>
+      <div><div class="n">12</div><p class="k">retailers</p></div>
+      <div><div class="n">3</div><p class="k">LLM providers</p></div>
+    </div>
+    <p class="note">
+      Against real use it has scored <b>321 job postings</b> and holds roughly <b>2,000 price
+      observations</b> across seven tracked products, the deepest series running 452 points over 366
+      days. Every LLM call is priced and logged, and each pipeline stage runs against its own spend cap
+      so one stage cannot starve another.
+    </p>
+  </section>
+
+  <footer>
+    <div class="foot-links">
+      <a href="../project-companion.dc.html" id="link-write">Written case study</a>
+      <a href="../index.dc.html#work" id="link-home">All work</a>
+    </div>
+    <p style="margin:0;max-width:62ch">
+      The live instance is private. It holds a real job search, a real CV and real spending. This page
+      runs on sample data so it can be shared. Built and maintained by one person.
+    </p>
+  </footer>
+</div>
+
+<script>
+  "use strict";
+
+  /* ---------------- tabs ---------------- */
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
+  tabs.forEach(function (t) {
+    t.addEventListener('click', function () {
+      tabs.forEach(function (o) {
+        var sel = o === t;
+        o.setAttribute('aria-selected', sel ? 'true' : 'false');
+        document.getElementById(o.getAttribute('aria-controls')).hidden = !sel;
+      });
+    });
+  });
+
+  /* ---------------- jobs ---------------- */
+  var JOBS = [
+    { role: 'Senior Product Manager, Data Platform', org: 'Adyen · Amsterdam, Netherlands', fit: 84, feas: 80, track: 'pm',
+      why: 'Analytics platform ownership and a shipped natural-language query layer map directly onto the role. Scope and seniority match.',
+      geo: 'Netherlands starts at 80. The posting names visa sponsorship and relocation support, so it is adjusted up.',
+      skills: ['Analytics platforms', 'SQL', 'Discovery', 'Roadmapping'], gaps: ['Dutch (not required)'] },
+    { role: 'Product Manager, Experimentation', org: 'Shopify · Toronto, Canada', fit: 78, feas: 85, track: 'pm',
+      why: 'Running an experimentation programme lines up well. Platform scope is narrower than the data platform role, which holds fit below it.',
+      geo: 'Canada scores highest structurally: Express Entry grants permanent residence without an employer, so the offer does not have to carry the visa.',
+      skills: ['Experimentation', 'A/B testing', 'SQL'], gaps: ['Merchant domain'] },
+    { role: 'Senior PM, Data and AI Products', org: 'Stripe · San Francisco, United States', fit: 91, feas: 25, track: 'pm',
+      why: 'The strongest role match on the list. Analytics platform work, an LLM query layer and data lineage all land directly on the brief.',
+      geo: 'The United States scores lowest. H-1B is a lottery and most postings will not sponsor. The posting is silent, so the structural score stands.',
+      skills: ['Analytics platforms', 'LLM features', 'Data lineage', 'Roadmapping'], gaps: ['US work authorisation'] },
+    { role: 'Product Analyst, Marketplace', org: 'Zalando · Berlin, Germany', fit: 71, feas: 78, track: 'pa',
+      why: 'Scored against the analyst track rather than the PM one. The analytics and SQL depth carry it; the role is a level below current scope.',
+      geo: 'Germany starts at 78. The posting is silent on sponsorship, so the structural score stands unadjusted.',
+      skills: ['SQL', 'Analytics', 'Experimentation'], gaps: ['German', 'Fashion domain'] },
+    { role: 'Product Manager', org: 'TechStaff Recruiting · London, United Kingdom', fit: 62, feas: 62, track: 'pm', dealbreaker: 'Agency listing with no named client',
+      why: 'Generic specification with no named employer. Cannot be assessed against the candidate profile with any confidence.',
+      geo: 'United Kingdom starts at 62. Sponsorship is unstated, and an agency listing cannot commit to it either way.',
+      skills: [], gaps: ['Named employer', 'Actual role detail'] }
+  ];
+
+  function rank(j) { return Math.round(j.fit * (0.4 + 0.6 * (j.feas / 100))); }
+
+  var list = document.getElementById('joblist');
+  var detail = document.getElementById('jobdetail');
+  var ordered = JOBS.slice().sort(function (a, b) { return rank(b) - rank(a); });
+
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+
+  ordered.forEach(function (j, i) {
+    var b = document.createElement('button');
+    b.className = 'row';
+    b.type = 'button';
+    b.setAttribute('aria-pressed', i === 0 ? 'true' : 'false');
+    b.innerHTML =
+      '<div class="row-head"><div><div class="role">' + esc(j.role) + '</div>' +
+      '<div class="org">' + esc(j.org) + '</div></div>' +
+      '<div class="rank">' + rank(j) + '<small>RANK</small></div></div>' +
+      '<div class="axes">' +
+        '<div><div class="axis-label"><span>Fit</span><b>' + j.fit + '</b></div>' +
+          '<div class="bar"><i class="fit" style="width:' + j.fit + '%"></i></div></div>' +
+        '<div><div class="axis-label"><span>Feasibility</span><b>' + j.feas + '</b></div>' +
+          '<div class="bar"><i class="feas" style="width:' + j.feas + '%"></i></div></div>' +
+      '</div>' +
+      (j.dealbreaker ? '<div class="flag">' + esc(j.dealbreaker) + '</div>' : '');
+    b.addEventListener('click', function () {
+      Array.prototype.forEach.call(list.children, function (c) { c.setAttribute('aria-pressed', 'false'); });
+      b.setAttribute('aria-pressed', 'true');
+      showJob(j);
+    });
+    list.appendChild(b);
+  });
+
+  function showJob(j) {
+    detail.innerHTML =
+      '<h3>' + esc(j.role) + '</h3><div class="org">' + esc(j.org) + '</div>' +
+      '<div class="kv">' +
+        '<div><div class="k">Track chosen</div><div class="track">' + esc(j.track) + '</div></div>' +
+        '<div><div class="k">Why this fit score</div><div class="v">' + esc(j.why) + '</div></div>' +
+        '<div><div class="k">Why this feasibility score</div><div class="v">' + esc(j.geo) + '</div></div>' +
+        (j.skills.length ? '<div><div class="k">Matched</div><div class="pills">' +
+          j.skills.map(function (s) { return '<span class="pill">' + esc(s) + '</span>'; }).join('') + '</div></div>' : '') +
+        (j.gaps.length ? '<div><div class="k">Gaps</div><div class="pills">' +
+          j.gaps.map(function (s) { return '<span class="pill gap">' + esc(s) + '</span>'; }).join('') + '</div></div>' : '') +
+      '</div>';
+  }
+  showJob(ordered[0]);
+
+  /* ---------------- price series ---------------- */
+  // 62 daily observations, in paise. Shaped like a real tracked product:
+  // a launch-price plateau, a festival dip, recovery, and a drift down.
+  var SERIES = [
+    31990, 31990, 31990, 30990, 30990, 30990, 30990, 29990, 29990, 29990,
+    29990, 29990, 28990, 28990, 28990, 28990, 28990, 28990, 27490, 27490,
+    27490, 26990, 26990, 26990, 25990, 25990, 24990, 24990, 24990, 25990,
+    26990, 26990, 27990, 27990, 27990, 28490, 28490, 28490, 28490, 27990,
+    27990, 27990, 27990, 26990, 26990, 26990, 26990, 27490, 27490, 27490,
+    26990, 26990, 26990, 26990, 26990, 27490, 27490, 26990, 26990, 26990,
+    26990, 26990
+  ];
+  var DAYS = SERIES.length;
+  var current = SERIES[DAYS - 1];
+
+  function median(a) {
+    var s = a.slice().sort(function (x, y) { return x - y; });
+    var m = Math.floor(s.length / 2);
+    return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2;
+  }
+  // Theil-Sen: median of pairwise slopes, so one flash-sale day cannot drag the line.
+  function theilSen(v) {
+    var sl = [];
+    for (var i = 0; i < v.length; i += 2) {
+      for (var j = i + 2; j < v.length; j += 2) sl.push((v[j] - v[i]) / (j - i));
+    }
+    return sl.length ? median(sl) : 0;
+  }
+
+  var low = Math.min.apply(null, SERIES);
+  var high = Math.max.apply(null, SERIES);
+  var med = median(SERIES);
+  var below = SERIES.filter(function (p) { return p < current; }).length;
+  var pct = Math.round((below / (DAYS - 1)) * 100);
+  var trendPerMonth = med > 0 ? ((theilSen(SERIES) * 30) / med) * 100 : 0;
+  var lowIdx = SERIES.indexOf(low);
+  var daysToSale = 23;            // Big Billion Days / Great Indian Festival
+  var confidence = DAYS >= 182 ? 'high' : DAYS >= 45 ? 'medium' : 'low';
+
+  var score = 100 - pct;
+  if (trendPerMonth < -2) score -= 15; else if (trendPerMonth > 2) score += 12;
+  if (daysToSale <= 30) score -= 18;                       // a big sale is close
+  if (confidence !== 'high') score = Math.round(50 + (score - 50) * 0.7);
+  score = Math.max(0, Math.min(100, Math.round(score)));
+  var verdict = score >= 75 ? ['Buy now', 'buy'] : score >= 55 ? ['Reasonable', 'buy'] : score >= 35 ? ['Hold', 'hold'] : ['Wait', 'wait'];
+
+  var inr = function (p) { return '₹' + Math.round(p).toLocaleString('en-IN'); };
+
+  document.getElementById('curprice').textContent = inr(current);
+  var vb = document.getElementById('verdictbadge');
+  vb.textContent = verdict[0];
+  vb.className = 'badge ' + verdict[1];
+  document.getElementById('s-pct').textContent = pct + 'th';
+  document.getElementById('s-low').textContent = inr(low);
+  document.getElementById('s-lowat').textContent = 'day ' + (lowIdx + 1) + ' of ' + DAYS;
+  document.getElementById('s-trend').textContent = (trendPerMonth >= 0 ? '+' : '') + trendPerMonth.toFixed(1) + '%';
+  document.getElementById('s-sale').textContent = daysToSale + 'd';
+  document.getElementById('s-salename').textContent = 'Big Billion Days';
+  document.getElementById('s-conf').textContent = confidence;
+  document.getElementById('s-confwhy').textContent = DAYS + ' days tracked, under six months';
+
+  /* ---------------- chart ---------------- */
+  var W = 720, H = 240, PL = 64, PR = 16, PT = 16, PB = 30;
+  var iw = W - PL - PR, ih = H - PT - PB;
+  var yMin = low - 900, yMax = high + 900;
+  var X = function (i) { return PL + (i / (DAYS - 1)) * iw; };
+  var Y = function (v) { return PT + ih - ((v - yMin) / (yMax - yMin)) * ih; };
+
+  var parts = [];
+  // grid + y labels at real values the series reaches
+  [low, Math.round((low + high) / 2 / 500) * 500, high].forEach(function (v) {
+    parts.push('<line x1="' + PL + '" y1="' + Y(v).toFixed(1) + '" x2="' + (W - PR) + '" y2="' + Y(v).toFixed(1) +
+      '" stroke="#2b2b37" stroke-width="1" fill="none"/>');
+    parts.push('<text x="' + (PL - 10) + '" y="' + (Y(v) + 4).toFixed(1) + '" text-anchor="end" fill="#8d8ba0" ' +
+      'font-family="IBM Plex Mono, monospace" font-size="11">' + inr(v) + '</text>');
+  });
+
+  // step path: a price holds until it changes
+  var d = 'M ' + X(0).toFixed(1) + ' ' + Y(SERIES[0]).toFixed(1);
+  for (var i = 1; i < DAYS; i++) {
+    d += ' L ' + X(i).toFixed(1) + ' ' + Y(SERIES[i - 1]).toFixed(1) +
+         ' L ' + X(i).toFixed(1) + ' ' + Y(SERIES[i]).toFixed(1);
+  }
+  parts.push('<path d="' + d + ' L ' + X(DAYS - 1).toFixed(1) + ' ' + (PT + ih) + ' L ' + X(0).toFixed(1) + ' ' +
+    (PT + ih) + ' Z" fill="rgba(157,155,245,.10)" stroke="none"/>');
+  parts.push('<path d="' + d + '" fill="none" stroke="#9d9bf5" stroke-width="2" stroke-linejoin="round"/>');
+
+  // selective direct labels only: the low, and today
+  parts.push('<circle cx="' + X(lowIdx).toFixed(1) + '" cy="' + Y(low).toFixed(1) + '" r="4.5" fill="#6fcf97" stroke="#1b1b23" stroke-width="2"/>');
+  parts.push('<text x="' + X(lowIdx).toFixed(1) + '" y="' + (Y(low) + 20).toFixed(1) + '" text-anchor="middle" fill="#6fcf97" ' +
+    'font-family="IBM Plex Mono, monospace" font-size="11">lowest</text>');
+  parts.push('<circle cx="' + X(DAYS - 1).toFixed(1) + '" cy="' + Y(current).toFixed(1) + '" r="4.5" fill="#9d9bf5" stroke="#1b1b23" stroke-width="2"/>');
+  parts.push('<text x="' + PL + '" y="' + (H - 8) + '" fill="#8d8ba0" font-family="IBM Plex Mono, monospace" font-size="11">day 1</text>');
+  parts.push('<text x="' + (W - PR) + '" y="' + (H - 8) + '" text-anchor="end" fill="#8d8ba0" font-family="IBM Plex Mono, monospace" font-size="11">today</text>');
+  parts.push('<line id="cross" x1="0" y1="' + PT + '" x2="0" y2="' + (PT + ih) + '" stroke="#9d9bf5" stroke-width="1" opacity="0"/>');
+
+  var svg = document.getElementById('chart');
+  svg.innerHTML = parts.join('');
+
+  var tip = document.getElementById('tip'), cross = document.getElementById('cross'), box = svg.parentNode;
+  function scrub(clientX) {
+    var r = svg.getBoundingClientRect();
+    var rel = ((clientX - r.left) / r.width) * W;
+    var idx = Math.round(((rel - PL) / iw) * (DAYS - 1));
+    if (idx < 0 || idx > DAYS - 1 || !isFinite(idx)) return;
+    var px = X(idx);
+    cross.setAttribute('x1', px); cross.setAttribute('x2', px); cross.setAttribute('opacity', '.5');
+    tip.innerHTML = 'day ' + (idx + 1) + ' · <b>' + inr(SERIES[idx]) + '</b>';
+    tip.style.left = ((px / W) * r.width) + 'px';
+    tip.style.top = ((Y(SERIES[idx]) / H) * r.height + 14) + 'px';
+    tip.style.opacity = '1';
+  }
+  box.addEventListener('mousemove', function (e) { scrub(e.clientX); });
+  box.addEventListener('touchmove', function (e) { if (e.touches[0]) scrub(e.touches[0].clientX); }, { passive: true });
+  box.addEventListener('mouseleave', function () { tip.style.opacity = '0'; cross.setAttribute('opacity', '0'); });
+
+  /* ---------------- approvals ---------------- */
+  var out = document.getElementById('outcome');
+  function settle(text, rejected) {
+    out.hidden = false;
+    out.textContent = text;
+    out.className = 'outcome' + (rejected ? ' rejected' : '');
+    document.getElementById('btn-approve').disabled = true;
+    document.getElementById('btn-reject').disabled = true;
+  }
+  document.getElementById('btn-approve').addEventListener('click', function () {
+    settle('Approved. Action row written, booking link sent to Telegram. Nothing was reserved on your behalf. You complete it.', false);
+  });
+  document.getElementById('btn-reject').addEventListener('click', function () {
+    settle('Rejected. The action row records the decision, and this candidate will not be offered again for this search.', true);
+  });
+</script>
+
+</body></html>
