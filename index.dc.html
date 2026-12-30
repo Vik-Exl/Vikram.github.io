@@ -309,7 +309,7 @@ a:hover { color: var(--color-accent-800); }
     </div>
   </section>
 
-  <sc-if value="{{ showWriting }}" hint-placeholder-val="{{ true }}">
+  <sc-if value="{{ showWriting }}" hint-placeholder-val="{{ false }}">
   <section id="writing" style="padding: 0 0 calc(2.5 * 28px)">
     <span style="display: block; font-size: 13px; line-height: 14px; letter-spacing: 0.06em; text-transform: uppercase; font-weight: 600; color: var(--color-accent-700); margin: 0 0 14px">Writing &amp; teardowns</span>
     <h2 style="font-family: var(--font-heading); font-weight: var(--font-heading-weight); font-size: clamp(26px, 2.8vw, 34px); line-height: calc(1.5 * 28px); margin: 0 0 calc(1.25 * 28px) -0.028em; text-box: trim-both cap alphabetic">Notes I keep meaning to publish</h2>
@@ -336,12 +336,12 @@ a:hover { color: var(--color-accent-800); }
   </section>
   </sc-if>
 
-  <section style="padding: calc(0.5 * 28px) 0 calc(3 * 28px)">
+  <sc-if value="{{ adminMode }}" hint-placeholder-val="{{ false }}"><section style="padding: calc(0.5 * 28px) 0 calc(3 * 28px)">
     <figure style="margin: 0">
       <blockquote style="font-family: var(--font-heading); font-weight: var(--font-heading-weight); font-size: clamp(24px, 2.6vw, 32px); line-height: calc(1.5 * 28px); max-width: 34ch; margin: 0; text-indent: -0.559em; text-box: trim-both cap alphabetic">“He turned up asking who owned the number. Six weeks later the weekly review had stopped arguing about it.”</blockquote>
       <figcaption style="font-size: 15.5px; line-height: 28px; color: color-mix(in srgb, var(--color-text) 70%, transparent); margin: calc(2 * 28px - 1cap) 0 0; text-box: trim-both cap alphabetic">Replace with a real quote: analytics lead, UK ecommerce client</figcaption>
     </figure>
-  </section>
+  </section></sc-if>
 
   <section id="contact" style="padding: 0 0 calc(2 * 28px)">
     <div style="background: var(--color-accent-2-100); border-radius: calc(2 * var(--radius-lg)); padding: calc(2 * 28px) clamp(24px, 4vw, 64px)">
@@ -495,7 +495,7 @@ class Component extends DCLogic {
       previewVisitor: () => { window.VBAdmin && window.VBAdmin.previewVisitor(); },
       exitAdmin: () => { window.VBAdmin && window.VBAdmin.exitAdmin(); },
       showLogger: this.state.admin && (this.props.showLogger ?? true),
-      showWriting: this.props.showWriting ?? true,
+      showWriting: this.state.admin && (this.props.showWriting ?? true),
       tilesMixed: (this.props.tileMode ?? 'mixed') === 'mixed',
       tilesRows: (this.props.tileMode ?? 'mixed') === 'rows',
       toggleLog: () => this.setState((s) => ({ logOpen: !s.logOpen })),

@@ -87,25 +87,25 @@ a:hover { color: var(--color-accent-800); }
     <h2 style="font-family: var(--font-heading); font-weight: var(--font-heading-weight); font-size: 24px; line-height: 28px; margin: 0; text-box: trim-both cap alphabetic">Context</h2>
     <div>
       <p style="font-size: 16px; line-height: 28px; max-width: 62ch; margin: 0; text-box: trim-both cap alphabetic">The platform had accumulated features faster than it had accumulated a point of view, and both onboarding and reliability were showing it.</p>
-      <p style="font-size: 14px; line-height: 24px; color: var(--color-accent-700); background: var(--color-accent-100); border-radius: var(--radius-lg); padding: 12px 16px; margin: 14px 0 0; max-width: 62ch">To fill in: the business, its scale, why this landed on your desk, and who was watching.</p>
+      <sc-if value="{{ adminMode }}" hint-placeholder-val="{{ false }}"><p style="font-size: 14px; line-height: 24px; color: var(--color-accent-700); background: var(--color-accent-100); border-radius: var(--radius-lg); padding: 12px 16px; margin: 14px 0 0; max-width: 62ch">To fill in: the business, its scale, why this landed on your desk, and who was watching.</p></sc-if>
     </div>
 
     <h2 style="font-family: var(--font-heading); font-weight: var(--font-heading-weight); font-size: 24px; line-height: 28px; margin: 0; text-box: trim-both cap alphabetic">The problem</h2>
     <div>
       <p style="font-size: 16px; line-height: 28px; max-width: 62ch; margin: 0; text-box: trim-both cap alphabetic">The relaunch could not just be a reskin: the jobs users came for had to succeed more often, which meant cutting surface area rather than adding it.</p>
-      <p style="font-size: 14px; line-height: 24px; color: var(--color-accent-700); background: var(--color-accent-100); border-radius: var(--radius-lg); padding: 12px 16px; margin: 14px 0 0; max-width: 62ch">To fill in: how you framed it, the user's words, the metric that hurt, the constraint you refused to accept.</p>
+      <sc-if value="{{ adminMode }}" hint-placeholder-val="{{ false }}"><p style="font-size: 14px; line-height: 24px; color: var(--color-accent-700); background: var(--color-accent-100); border-radius: var(--radius-lg); padding: 12px 16px; margin: 14px 0 0; max-width: 62ch">To fill in: how you framed it, the user's words, the metric that hurt, the constraint you refused to accept.</p></sc-if>
     </div>
 
     <h2 style="font-family: var(--font-heading); font-weight: var(--font-heading-weight); font-size: 24px; line-height: 28px; margin: 0; text-box: trim-both cap alphabetic">Discovery</h2>
     <div>
       <p style="font-size: 16px; line-height: 28px; max-width: 62ch; margin: 0; text-box: trim-both cap alphabetic">Benchmarking against Tableau, DOMO and ThoughtSpot, accessibility and usability testing, and a hard look at where jobs were failing mid-flow.</p>
-      <p style="font-size: 14px; line-height: 24px; color: var(--color-accent-700); background: var(--color-accent-100); border-radius: var(--radius-lg); padding: 12px 16px; margin: 14px 0 0; max-width: 62ch">To fill in: interviews, session counts, benchmarks, the query logs you read. Numbers make this section credible.</p>
+      <sc-if value="{{ adminMode }}" hint-placeholder-val="{{ false }}"><p style="font-size: 14px; line-height: 24px; color: var(--color-accent-700); background: var(--color-accent-100); border-radius: var(--radius-lg); padding: 12px 16px; margin: 14px 0 0; max-width: 62ch">To fill in: interviews, session counts, benchmarks, the query logs you read. Numbers make this section credible.</p></sc-if>
     </div>
 
     <h2 style="font-family: var(--font-heading); font-weight: var(--font-heading-weight); font-size: 24px; line-height: 28px; margin: 0; text-box: trim-both cap alphabetic">Approach</h2>
     <div>
       <p style="font-size: 16px; line-height: 28px; max-width: 62ch; margin: 0; text-box: trim-both cap alphabetic">We picked the three jobs the product would be excellent at, rebuilt those flows end to end, and validated each with A/B tests and accessibility passes before GA.</p>
-      <div style="display: grid; gap: 14px; margin-top: 28px; max-width: 62ch">
+      <sc-if value="{{ adminMode }}" hint-placeholder-val="{{ false }}"><div style="display: grid; gap: 14px; margin-top: 28px; max-width: 62ch">
         <div style="display: flex; gap: 16px; align-items: flex-start">
           <span style="flex: 0 0 auto; width: 14px; height: 14px; margin-top: 7px; border-radius: 50%; background: var(--color-accent)"></span>
           <p style="font-size: 16px; line-height: 28px; margin: 0"><strong>Decision one.</strong> What you chose, what you gave up, and the reason you'd repeat it.</p>
@@ -118,13 +118,13 @@ a:hover { color: var(--color-accent-800); }
           <span style="flex: 0 0 auto; width: 14px; height: 14px; margin-top: 7px; border-radius: 50%; background: var(--color-accent)"></span>
           <p style="font-size: 16px; line-height: 28px; margin: 0"><strong>Decision three.</strong> The thing you cut to ship on time.</p>
         </div>
-      </div>
+      </div></sc-if>
     </div>
 
     <h2 style="font-family: var(--font-heading); font-weight: var(--font-heading-weight); font-size: 24px; line-height: 28px; margin: 0; text-box: trim-both cap alphabetic">Outcome</h2>
     <div>
       <p style="font-size: 16px; line-height: 28px; max-width: 62ch; margin: 0; text-box: trim-both cap alphabetic">Job fulfilment up 40%, NPS up 10 points, and a self-service dashboarding experience the sales team could demo without caveats.</p>
-      <p style="font-size: 14px; line-height: 24px; color: var(--color-accent-700); background: var(--color-accent-100); border-radius: var(--radius-lg); padding: 12px 16px; margin: 14px 0 0; max-width: 62ch">To fill in: the measurement method as well as the result, baseline, window, and what you'd still watch.</p>
+      <sc-if value="{{ adminMode }}" hint-placeholder-val="{{ false }}"><p style="font-size: 14px; line-height: 24px; color: var(--color-accent-700); background: var(--color-accent-100); border-radius: var(--radius-lg); padding: 12px 16px; margin: 14px 0 0; max-width: 62ch">To fill in: the measurement method as well as the result, baseline, window, and what you'd still watch.</p></sc-if>
     </div>
 
     <h2 style="font-family: var(--font-heading); font-weight: var(--font-heading-weight); font-size: 24px; line-height: 28px; margin: 0; text-box: trim-both cap alphabetic">Tech &amp; tooling</h2>
@@ -139,21 +139,21 @@ a:hover { color: var(--color-accent-800); }
     <h2 style="font-family: var(--font-heading); font-weight: var(--font-heading-weight); font-size: 24px; line-height: 28px; margin: 0; text-box: trim-both cap alphabetic">Artefacts</h2>
     <div>
       <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px">
-        <a href="#" data-cta="relaunch: artefact prd" style="display: block; text-decoration: none; color: inherit; background: var(--color-surface); border-radius: calc(2 * var(--radius-lg)); padding: 20px; transition: transform 160ms ease, box-shadow 160ms ease" style-hover="transform: translateY(-3px); box-shadow: var(--shadow-md)">
+        <sc-if value="{{ adminMode }}" hint-placeholder-val="{{ false }}"><a href="#" data-cta="relaunch: artefact prd" style="display: block; text-decoration: none; color: inherit; background: var(--color-surface); border-radius: calc(2 * var(--radius-lg)); padding: 20px; transition: transform 160ms ease, box-shadow 160ms ease" style-hover="transform: translateY(-3px); box-shadow: var(--shadow-md)">
           <span style="display: block; width: 40px; height: 40px; border-radius: 50%; background: var(--color-accent-200); margin-bottom: 14px"></span>
           <p style="font-family: var(--font-heading); font-weight: var(--font-heading-weight); font-size: 17px; line-height: 24px; margin: 0">PRD</p>
           <p style="font-size: 13px; line-height: 20px; color: color-mix(in srgb, var(--color-text) 70%, transparent); margin: 6px 0 0">Link or upload the redacted spec</p>
-        </a>
-        <a href="#" data-cta="relaunch: artefact metrics" style="display: block; text-decoration: none; color: inherit; background: var(--color-surface); border-radius: calc(2 * var(--radius-lg)); padding: 20px; transition: transform 160ms ease, box-shadow 160ms ease" style-hover="transform: translateY(-3px); box-shadow: var(--shadow-md)">
+        </a></sc-if>
+        <sc-if value="{{ adminMode }}" hint-placeholder-val="{{ false }}"><a href="#" data-cta="relaunch: artefact metrics" style="display: block; text-decoration: none; color: inherit; background: var(--color-surface); border-radius: calc(2 * var(--radius-lg)); padding: 20px; transition: transform 160ms ease, box-shadow 160ms ease" style-hover="transform: translateY(-3px); box-shadow: var(--shadow-md)">
           <span style="display: block; width: 40px; height: 40px; border-radius: 50%; background: var(--color-accent-2-200); margin-bottom: 14px"></span>
           <p style="font-family: var(--font-heading); font-weight: var(--font-heading-weight); font-size: 17px; line-height: 24px; margin: 0">Metric definitions</p>
           <p style="font-size: 13px; line-height: 20px; color: color-mix(in srgb, var(--color-text) 70%, transparent); margin: 6px 0 0">The sheet everyone argued over</p>
-        </a>
-        <a href="#" data-cta="relaunch: artefact deck" style="display: block; text-decoration: none; color: inherit; background: var(--color-surface); border-radius: calc(2 * var(--radius-lg)); padding: 20px; transition: transform 160ms ease, box-shadow 160ms ease" style-hover="transform: translateY(-3px); box-shadow: var(--shadow-md)">
+        </a></sc-if>
+        <sc-if value="{{ adminMode }}" hint-placeholder-val="{{ false }}"><a href="#" data-cta="relaunch: artefact deck" style="display: block; text-decoration: none; color: inherit; background: var(--color-surface); border-radius: calc(2 * var(--radius-lg)); padding: 20px; transition: transform 160ms ease, box-shadow 160ms ease" style-hover="transform: translateY(-3px); box-shadow: var(--shadow-md)">
           <span style="display: block; width: 40px; height: 40px; border-radius: 50%; background: var(--color-neutral-300); margin-bottom: 14px"></span>
           <p style="font-family: var(--font-heading); font-weight: var(--font-heading-weight); font-size: 17px; line-height: 24px; margin: 0">Walkthrough deck</p>
           <p style="font-size: 13px; line-height: 20px; color: color-mix(in srgb, var(--color-text) 70%, transparent); margin: 6px 0 0">Slides, demo video or Loom</p>
-        </a>
+        </a></sc-if>
       </div>
       <p style="font-size: 14px; line-height: 24px; color: color-mix(in srgb, var(--color-text) 72%, transparent); background: var(--color-accent-2-100); border-radius: var(--radius-lg); padding: 14px 18px; margin: 14px 0 0">🔒 Some artefacts from this engagement are confidential. Share on request, ask me for the password-protected version.</p>
     </div>

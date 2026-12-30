@@ -87,25 +87,25 @@ a:hover { color: var(--color-accent-800); }
     <h2 style="font-family: var(--font-heading); font-weight: var(--font-heading-weight); font-size: 24px; line-height: 28px; margin: 0; text-box: trim-both cap alphabetic">Context</h2>
     <div>
       <p style="font-size: 16px; line-height: 28px; max-width: 62ch; margin: 0; text-box: trim-both cap alphabetic">Lumenore is a self-service analytics platform competing with Tableau, DOMO and ThoughtSpot. Business users could see dashboards but not ask new questions; every fresh question queued behind an analyst.</p>
-      <p style="font-size: 14px; line-height: 24px; color: var(--color-accent-700); background: var(--color-accent-100); border-radius: var(--radius-lg); padding: 12px 16px; margin: 14px 0 0; max-width: 62ch">To fill in: the business, its scale, why this landed on your desk, and who was watching.</p>
+      <sc-if value="{{ adminMode }}" hint-placeholder-val="{{ false }}"><p style="font-size: 14px; line-height: 24px; color: var(--color-accent-700); background: var(--color-accent-100); border-radius: var(--radius-lg); padding: 12px 16px; margin: 14px 0 0; max-width: 62ch">To fill in: the business, its scale, why this landed on your desk, and who was watching.</p></sc-if>
     </div>
 
     <h2 style="font-family: var(--font-heading); font-weight: var(--font-heading-weight); font-size: 24px; line-height: 28px; margin: 0; text-box: trim-both cap alphabetic">The problem</h2>
     <div>
       <p style="font-size: 16px; line-height: 28px; max-width: 62ch; margin: 0; text-box: trim-both cap alphabetic">The bottleneck was never charting, it was translation. A question in business language had to become a correct join across a model most users had never seen, and a wrong answer delivered confidently was worse than no answer.</p>
-      <p style="font-size: 14px; line-height: 24px; color: var(--color-accent-700); background: var(--color-accent-100); border-radius: var(--radius-lg); padding: 12px 16px; margin: 14px 0 0; max-width: 62ch">To fill in: how you framed it, the user's words, the metric that hurt, the constraint you refused to accept.</p>
+      <sc-if value="{{ adminMode }}" hint-placeholder-val="{{ false }}"><p style="font-size: 14px; line-height: 24px; color: var(--color-accent-700); background: var(--color-accent-100); border-radius: var(--radius-lg); padding: 12px 16px; margin: 14px 0 0; max-width: 62ch">To fill in: how you framed it, the user's words, the metric that hurt, the constraint you refused to accept.</p></sc-if>
     </div>
 
     <h2 style="font-family: var(--font-heading); font-weight: var(--font-heading-weight); font-size: 24px; line-height: 28px; margin: 0; text-box: trim-both cap alphabetic">Discovery</h2>
     <div>
       <p style="font-size: 16px; line-height: 28px; max-width: 62ch; margin: 0; text-box: trim-both cap alphabetic">I read the query logs and the ticket queue before writing a line of spec, then sat with power users and first-timers to see where the phrasing broke down.</p>
-      <p style="font-size: 14px; line-height: 24px; color: var(--color-accent-700); background: var(--color-accent-100); border-radius: var(--radius-lg); padding: 12px 16px; margin: 14px 0 0; max-width: 62ch">To fill in: interviews, session counts, benchmarks, the query logs you read. Numbers make this section credible.</p>
+      <sc-if value="{{ adminMode }}" hint-placeholder-val="{{ false }}"><p style="font-size: 14px; line-height: 24px; color: var(--color-accent-700); background: var(--color-accent-100); border-radius: var(--radius-lg); padding: 12px 16px; margin: 14px 0 0; max-width: 62ch">To fill in: interviews, session counts, benchmarks, the query logs you read. Numbers make this section credible.</p></sc-if>
     </div>
 
     <h2 style="font-family: var(--font-heading); font-weight: var(--font-heading-weight); font-size: 24px; line-height: 28px; margin: 0; text-box: trim-both cap alphabetic">Approach</h2>
     <div>
       <p style="font-size: 16px; line-height: 28px; max-width: 62ch; margin: 0; text-box: trim-both cap alphabetic">We put the semantic layer first and the language model second: the model proposes a query against governed metrics, never raw tables, and every answer shows the SQL and the lineage behind it.</p>
-      <div style="display: grid; gap: 14px; margin-top: 28px; max-width: 62ch">
+      <sc-if value="{{ adminMode }}" hint-placeholder-val="{{ false }}"><div style="display: grid; gap: 14px; margin-top: 28px; max-width: 62ch">
         <div style="display: flex; gap: 16px; align-items: flex-start">
           <span style="flex: 0 0 auto; width: 14px; height: 14px; margin-top: 7px; border-radius: 50%; background: var(--color-accent)"></span>
           <p style="font-size: 16px; line-height: 28px; margin: 0"><strong>Decision one.</strong> What you chose, what you gave up, and the reason you'd repeat it.</p>
@@ -118,13 +118,13 @@ a:hover { color: var(--color-accent-800); }
           <span style="flex: 0 0 auto; width: 14px; height: 14px; margin-top: 7px; border-radius: 50%; background: var(--color-accent)"></span>
           <p style="font-size: 16px; line-height: 28px; margin: 0"><strong>Decision three.</strong> The thing you cut to ship on time.</p>
         </div>
-      </div>
+      </div></sc-if>
     </div>
 
     <h2 style="font-family: var(--font-heading); font-weight: var(--font-heading-weight); font-size: 24px; line-height: 28px; margin: 0; text-box: trim-both cap alphabetic">Outcome</h2>
     <div>
       <p style="font-size: 16px; line-height: 28px; max-width: 62ch; margin: 0; text-box: trim-both cap alphabetic">Query efficiency improved by over 60%, and the class of question that used to need an analyst started resolving inside the product.</p>
-      <p style="font-size: 14px; line-height: 24px; color: var(--color-accent-700); background: var(--color-accent-100); border-radius: var(--radius-lg); padding: 12px 16px; margin: 14px 0 0; max-width: 62ch">To fill in: the measurement method as well as the result, baseline, window, and what you'd still watch.</p>
+      <sc-if value="{{ adminMode }}" hint-placeholder-val="{{ false }}"><p style="font-size: 14px; line-height: 24px; color: var(--color-accent-700); background: var(--color-accent-100); border-radius: var(--radius-lg); padding: 12px 16px; margin: 14px 0 0; max-width: 62ch">To fill in: the measurement method as well as the result, baseline, window, and what you'd still watch.</p></sc-if>
     </div>
 
     <h2 style="font-family: var(--font-heading); font-weight: var(--font-heading-weight); font-size: 24px; line-height: 28px; margin: 0; text-box: trim-both cap alphabetic">Tech &amp; tooling</h2>
@@ -139,16 +139,16 @@ a:hover { color: var(--color-accent-800); }
     <h2 style="font-family: var(--font-heading); font-weight: var(--font-heading-weight); font-size: 24px; line-height: 28px; margin: 0; text-box: trim-both cap alphabetic">Artefacts</h2>
     <div>
       <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px">
-        <a href="#" data-cta="nlq: artefact prd" style="display: block; text-decoration: none; color: inherit; background: var(--color-surface); border-radius: calc(2 * var(--radius-lg)); padding: 20px; transition: transform 160ms ease, box-shadow 160ms ease" style-hover="transform: translateY(-3px); box-shadow: var(--shadow-md)">
+        <sc-if value="{{ adminMode }}" hint-placeholder-val="{{ false }}"><a href="#" data-cta="nlq: artefact prd" style="display: block; text-decoration: none; color: inherit; background: var(--color-surface); border-radius: calc(2 * var(--radius-lg)); padding: 20px; transition: transform 160ms ease, box-shadow 160ms ease" style-hover="transform: translateY(-3px); box-shadow: var(--shadow-md)">
           <span style="display: block; width: 40px; height: 40px; border-radius: 50%; background: var(--color-accent-200); margin-bottom: 14px"></span>
           <p style="font-family: var(--font-heading); font-weight: var(--font-heading-weight); font-size: 17px; line-height: 24px; margin: 0">PRD</p>
           <p style="font-size: 13px; line-height: 20px; color: color-mix(in srgb, var(--color-text) 70%, transparent); margin: 6px 0 0">Link or upload the redacted spec</p>
-        </a>
-        <a href="#" data-cta="nlq: artefact metrics" style="display: block; text-decoration: none; color: inherit; background: var(--color-surface); border-radius: calc(2 * var(--radius-lg)); padding: 20px; transition: transform 160ms ease, box-shadow 160ms ease" style-hover="transform: translateY(-3px); box-shadow: var(--shadow-md)">
+        </a></sc-if>
+        <sc-if value="{{ adminMode }}" hint-placeholder-val="{{ false }}"><a href="#" data-cta="nlq: artefact metrics" style="display: block; text-decoration: none; color: inherit; background: var(--color-surface); border-radius: calc(2 * var(--radius-lg)); padding: 20px; transition: transform 160ms ease, box-shadow 160ms ease" style-hover="transform: translateY(-3px); box-shadow: var(--shadow-md)">
           <span style="display: block; width: 40px; height: 40px; border-radius: 50%; background: var(--color-accent-2-200); margin-bottom: 14px"></span>
           <p style="font-family: var(--font-heading); font-weight: var(--font-heading-weight); font-size: 17px; line-height: 24px; margin: 0">Metric definitions</p>
           <p style="font-size: 13px; line-height: 20px; color: color-mix(in srgb, var(--color-text) 70%, transparent); margin: 6px 0 0">The sheet everyone argued over</p>
-        </a>
+        </a></sc-if>
         <a href="https://lumenore.com/products/lumenore-ask-me/" target="_blank" rel="noopener noreferrer" data-cta="nlq: artefact deck" style="display: block; text-decoration: none; color: inherit; background: var(--color-surface); border-radius: calc(2 * var(--radius-lg)); padding: 20px; transition: transform 160ms ease, box-shadow 160ms ease" style-hover="transform: translateY(-3px); box-shadow: var(--shadow-md)">
           <span style="display: block; width: 40px; height: 40px; border-radius: 50%; background: var(--color-neutral-300); margin-bottom: 14px"></span>
           <p style="font-family: var(--font-heading); font-weight: var(--font-heading-weight); font-size: 17px; line-height: 24px; margin: 0">Walkthrough deck</p>
